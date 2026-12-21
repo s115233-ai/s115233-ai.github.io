@@ -1,1 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Photography Portfolio</title>
+
+<style>
+
+/* ===== 基本設定 ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #ffffff;
+    color: #222222;
+    font-family: Arial, "Noto Sans TC", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+
+/* ===== 導覽列 ===== */
+
+header {
+    width: 100%;
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #555555;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #aaaaaa;
+}
+
+
+/* ===== 首頁封面 ===== */
+
+.hero {
+    height: 88vh;
+    min-height: 550px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.35),
+            rgba(0,0,0,0.35)
+        ),
+        url("images/cover.jpg") center/cover;
+}
+
+.hero-content {
+    padding: 20px;
+}
+
+.hero-small {
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 100px);
+    font-weight: normal;
+    letter-spacing: 12px;
+    margin: 30px 0;
+}
+
+.hero p {
+    font-size: 14px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+.enter {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 35px;
+    border: 1px solid white;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.enter:hover {
+    background: white;
+    color: #222222;
+}
+
+
+/* ===== 區塊標題 ===== */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #999999;
+}
+
+.section-title h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.section-title p {
+    color: #888888;
+    font-size: 14px;
+}
+
+
+/* ===== 展覽介紹 ===== */
+
+.intro {
+    padding: 110px 15%;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+.intro p {
+    color: #888888;
+    font-size: 14px;
+    line-height: 2.5;
+}
+
+
+/* ===== 精選作品 ===== */
+
+.gallery {
+    padding: 100px 9%;
+    background: #f5f5f3;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 55px 35px;
+}
+
+.photo {
+    text-align: center;
+}
+
+.photo-frame {
+    display: inline-block;
+    background: #ffffff;
+    padding: 12px;
+    box-sizing: border-box;
+    max-width: 85%;
+    line-height: 0;
+
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    transition: 0.5s;
+}
+
+.photo-frame:hover img {
+    transform: none;
+}
+
+.photo h3 {
+    margin-top: 20px;
+    font-size: 17px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.photo p {
+    margin-top: 5px;
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* ===== 展覽分類 ===== */
+
+.categories {
+    padding: 100px 9%;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+}
+
+.category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.category:hover img {
+    transform: scale(1.08);
+}
+
+.category-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.3);
+    color: white;
+}
+
+.category-text h3 {
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.category-text p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* ===== 關於我 ===== */
+
+.about {
+    padding: 100px 15%;
+    background: #f5f5f3;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 35px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.about p {
+    color: #777777;
+    line-height: 2.5;
+    font-size: 14px;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* ===== 頁尾 ===== */
+
+footer {
+    background: #222222;
+    color: #cccccc;
+    padding: 35px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+
+/* ===== 手機版 ===== */
+
+@media (max-width: 768px) {
+
+    header {
+        height: auto;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        height: 75vh;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: 6px;
+    }
+
+    .intro,
+    .about {
+        padding: 75px 8%;
+    }
+
+    .gallery,
+    .categories {
+        padding: 75px 6%;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .photo-frame img {
+        height: 280px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category {
+        height: 300px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- 導覽列 -->
+
+<header>
+
+    <a href="#" class="logo">Photography Portfolio.</a>
+
+    <nav>
+        <a href="#home">首頁</a>
+        <a href="#gallery">作品集</a>
+        <a href="#categories">展覽分類</a>
+        <a href="#about">關於我</a>
+    </nav>
+
+</header>
+
+
+<!-- 首頁 -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-small">
+            A PERSONAL PHOTOGRAPHY EXHIBITION
+        </span>
+
+        <h1>Photography Portfolio</h1>
+
+        <p>
+            透過鏡頭，收藏每一個稍縱即逝的瞬間。
+        </p>
+
+        <a href="#gallery" class="enter">
+            ENTER EXHIBITION →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- 展覽介紹 -->
+
+<section class="intro">
+
+    <div class="section-title">
+
+        <span>WELCOME TO MY WORLD</span>
+
+        <h2>每一張照片，都是一段故事。</h2>
+
+    </div>
+
+    <p>
+        有些瞬間稍縱即逝，卻值得被永久收藏。
+        <br>
+        我透過鏡頭，記錄生活中的光影與風景。
+        <br>
+        邀請你一起走進我的攝影世界。
+    </p>
+
+</section>
+
+
+<!-- 精選作品 -->
+
+<section class="gallery" id="gallery">
+
+    <div class="section-title">
+
+        <span>01 / SELECTED WORKS</span>
+
+        <h2>精選攝影作品</h2>
+
+        <p>Selected Photography</p>
+
+    </div>
+
+
+    <div class="photo-grid">
+
+        <div class="photo">
+
+            <div class="photo-frame">
+                <img src="images/photo01.jpg" alt="攝影作品一">
+            </div>
+
+            <h3>Shades of Time</h3>
+            <p>光影與時間 / 2026</p>
+
+        </div>
+
+
+        <div class="photo">
+
+            <div class="photo-frame">
+                <img src="images/photo02.jpg" alt="攝影作品二">
+            </div>
+
+            <h3>Silent City</h3>
+            <p>城市的另一面 / 2026</p>
+
+        </div>
+
+
+        <div class="photo">
+
+            <div class="photo-frame">
+                <img src="images/photo03.jpg" alt="攝影作品三">
+            </div>
+
+            <h3>Blue Memories</h3>
+            <p>海與記憶 / 2026</p>
+
+        </div>
+
+
+        <div class="photo">
+
+            <div class="photo-frame">
+                <img src="images/photo04.jpg" alt="攝影作品四">
+            </div>
+
+            <h3>Little Moments</h3>
+            <p>平凡的日常 / 2026</p>
+
+        </div>
+
+
+        <div class="photo">
+
+            <div class="photo-frame">
+                <img src="images/photo05.jpg" alt="攝影作品五">
+            </div>
+
+            <h3>Light & Shadow</h3>
+            <p>光與影的交界 / 2026</p>
+
+        </div>
+
+
+        <div class="photo">
+
+            <div class="photo-frame">
+                <img src="images/photo06.jpg" alt="攝影作品六">
+            </div>
+
+            <h3>Beyond The Sky</h3>
+            <p>天空之外 / 2026</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 攝影分類 -->
+
+<section class="categories" id="categories">
+
+    <div class="section-title">
+
+        <span>02 / EXPLORE</span>
+
+        <h2>探索攝影世界</h2>
+
+        <p>Discover Different Perspectives</p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <div class="category">
+
+            <img src="images/photo07.jpg" alt="風景攝影">
+
+            <div class="category-text">
+                <h3>LANDSCAPE</h3>
+                <p>風景與自然</p>
+            </div>
+
+        </div>
+
+
+        <div class="category">
+
+            <img src="images/photo08.jpg" alt="城市攝影">
+
+            <div class="category-text">
+                <h3>STREET</h3>
+                <p>城市與街道</p>
+            </div>
+
+        </div>
+
+
+        <div class="category">
+
+            <img src="images/photo09.jpg" alt="生活攝影">
+
+            <div class="category-text">
+                <h3>DAILY LIFE</h3>
+                <p>生活與日常</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 關於我 -->
+
+<section class="about" id="about">
+
+    <div class="section-title">
+
+        <span>03 / ABOUT ME</span>
+
+        <h2>Behind The Lens</h2>
+
+    </div>
+
+    <p>
+        我喜歡透過攝影，捕捉生活中不經意的瞬間。
+        <br>
+        可能是一場日落、一片天空，
+        也可能是城市裡不起眼的角落。
+        <br>
+        對我而言，攝影不只是按下快門，
+        更是一種觀察世界、記錄情感的方式。
+    </p>
+
+</section>
+
+
+<!-- 頁尾 -->
+
+<footer>
+
+    <p>Photography Portfolio· PERSONAL PHOTOGRAPHY EXHIBITION</p>
+
+    <p>© 2026 ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+
+</body>
+</html>
